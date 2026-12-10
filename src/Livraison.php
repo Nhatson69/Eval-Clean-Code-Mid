@@ -4,58 +4,58 @@ namespace Provalia;
 class Livraison
 {
     // calcule les frais de port
-    public function calc($p, $d, $t, $c, $exp)
+    public function calc($poid, $departement, $type, $montant, $exp)
     {
-        $r = 0;
-        if ($t == 'particulier') {
-            if ($p > 0 && $p <= 2) {
-                $r = 4.9;
+        $remise = 0;
+        if ($type == 'particulier') {
+            if ($poid > 0 && $poid <= 2) {
+                $remise = 4.9;
             } else {
-                if ($p > 2 && $p <= 10) {
-                    $r = 4.9 + ($p - 2) * 0.8;
+                if ($poid > 2 && $poid <= 10) {
+                    $remise = 4.9 + ($poid - 2) * 0.8;
                 } else {
-                    $r = 4.9 + 8 * 0.8 + ($p - 10) * 0.5;
+                    $remise = 4.9 + 8 * 0.8 + ($poid - 10) * 0.5;
                 }
             }
-            if ($d == 'corse' || $d == 'outremer') {
-                $r = $r * 1.5;
+            if ($departement == 'corse' || $departement == 'outremer') {
+                $remise = $remise * 1.5;
             }
             if ($exp) {
-                $r = $r + 9.9;
+                $remise = $remise + 9.9;
             }
-            if ($c >= 100) {
+            if ($montant >= 100) {
                 $r = 0; // livraison offerte
                 if ($exp) {
                     $r = 9.9; // mais l'express reste payant
                 }
             }
         } else {
-            if ($p > 0 && $p <= 2) {
-                $r = 4.9;
+            if ($poid > 0 && $poid <= 2) {
+                $remise = 4.9;
             } else {
-                if ($p > 2 && $p <= 10) {
-                    $r = 4.9 + ($p - 2) * 0.8;
+                if ($poid > 2 && $poid <= 10) {
+                    $remise = 4.9 + ($poid - 2) * 0.8;
                 } else {
-                    $r = 4.9 + 8 * 0.8 + ($p - 10) * 0.5;
+                    $remise = 4.9 + 8 * 0.8 + ($poid - 10) * 0.5;
                 }
             }
-            if ($d == 'corse' || $d == 'outremer') {
-                $r = $r * 1.5;
+            if ($departement == 'corse' || $departement == 'outremer') {
+                $remise = $remise * 1.5;
             }
-            $r = $r * 0.9; // remise pro 10%
+            $remise = $remise * 0.9; // remise pro 10%
             if ($exp) {
-                $r = $r + 9.9;
+                $remise = $remise + 9.9;
             }
-            if ($c >= 500) {
-                $r = 0;
+            if ($montant >= 500) {
+                $remise = 0;
                 if ($exp) {
-                    $r = 9.9;
+                    $remise = 9.9;
                 }
             }
         }
-        if ($p <= 0) {
+        if ($poid <= 0) {
             throw new \InvalidArgumentException('poids invalide');
         }
-        return round($r, 2);
+        return round($remise, 2);
     }
 }
